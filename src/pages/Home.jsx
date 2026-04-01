@@ -1,0 +1,194 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Construction, Scissors, Utensils, Truck, Home as HomeIcon, Settings, Verified, CreditCard, Star } from 'lucide-react';
+import ToggleSlider from '../components/ToggleSlider';
+
+const Home = () => {
+  const [intent, setIntent] = useState('need_work');
+
+  return (
+    <div className="pt-24 pb-32">
+      {/* Hero Section */}
+      <section className="max-w-7xl mx-auto px-6 py-12 lg:py-20 flex flex-col items-center text-center">
+        <div className="mb-6 inline-flex items-center space-x-2 bg-primary/10 px-4 py-2 rounded-full">
+          <span className="text-primary font-urdu text-xl">کام ڈھونڈو۔ کام دو۔</span>
+        </div>
+        <h1 className="font-headline text-5xl md:text-7xl font-bold text-primary tracking-tight leading-none mb-8">
+          Pakistan Ka Apna <br/>
+          <span className="italic text-secondary">Kaam Platform</span>
+        </h1>
+        
+        {/* Intent Toggle Fixed */}
+        <ToggleSlider 
+          options={[
+            { label: 'I Need Work', value: 'need_work' },
+            { label: 'I Want to Work', value: 'want_to_work' }
+          ]}
+          activeOption={intent}
+          onChange={setIntent}
+          className="mb-12"
+        />
+      </section>
+
+      {/* Visual Category Grid (Bento Style) - All Animated */}
+      <section className="max-w-7xl mx-auto px-6 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-4 md:row-span-3 gap-6">
+          {/* Construction & Trades */}
+          <Link to="/browse" className="md:col-span-2 md:row-span-2 relative group overflow-hidden rounded-lg bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all border border-transparent hover:border-secondary/30 block">
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent z-10"></div>
+            <img 
+              className="w-full h-full min-h-[400px] object-cover transition-transform duration-700 group-hover:scale-105" 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0WBnL6b_jcjsS4qYheEVBSOuWxZrciYsvLtLAbjq_17mtzyxB5Q2dDezkEjAm6IwNpvJ2qzyL_eCJnFi2jWRckTvn-IbQ1Qg_OL-IMGtdLt3LP1MWgZmGmJViXieGzTvYHTXetKb35ZFmOU8HIRHk6taludua9dnvxVmBa_txsh5ObTS_mkfnKrX_hnGat2fFzpi-a_gcq7q3Devtl8QGBLd_ZQUreOeTw4CFx3UwOPW9_yiZkFvrPiXbp37O_9Wj-Rw3ncPFcAQ" 
+              alt="Construction Worker"
+            />
+            <div className="absolute bottom-0 left-0 p-8 z-20 w-full flex justify-between items-end">
+              <div className="text-white text-left">
+                <span className="font-urdu text-4xl block mb-2 leading-relaxed">تعمیرات</span>
+                <h3 className="font-headline text-2xl font-bold">Construction & Trades</h3>
+                <p className="text-on-primary-container/80 text-sm italic">Mistri, Plumber, Electrician</p>
+              </div>
+              <Construction className="text-secondary-container w-12 h-12" />
+            </div>
+          </Link>
+
+          {/* Personal Care */}
+          <Link to="/browse" className="relative group overflow-hidden rounded-lg bg-surface-container-lowest shadow-sm block">
+            <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent z-10 opacity-60"></div>
+            <img 
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAZMeGaZsC8My726fJus6_WkRA6VHesaW0wrZGchZ0ztos5YkGoO8j_ztjkllU45rtpDv--hLhSeB90RH6Ne2EhrkcDGN_vHTdsr-7vqCSIGsZhjSrFkDI0y7iGxQb37mpgDol83DvA297lnpePq7lrH82Ik_GU0lXTexrZyM-Y5ZjQL4-vmJcXIot3UCLWgvjSiWmXdFNqAUEQjSq3wvVYBQLssygZzRD4GVu3726u8UR2zvUbjTZpKWrsw0Yf9eSpyvL-JS3Myc" 
+              alt="Barber Shop"
+            />
+            <div className="absolute bottom-0 left-0 p-6 z-20 text-left">
+              <span className="font-urdu text-2xl block text-white">حجام اور بناؤ سنگھار</span>
+              <h3 className="font-headline text-lg font-bold text-white">Personal Care</h3>
+            </div>
+          </Link>
+
+          {/* Food & Catering */}
+          <Link to="/browse" className="relative group overflow-hidden rounded-lg bg-surface-container-lowest shadow-sm block">
+            <div className="absolute inset-0 bg-gradient-to-t from-tertiary/80 to-transparent z-10 opacity-60"></div>
+            <img 
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA27anwpO2u1bp7flVvK92kQoxpurBbJCbO9rYSeH6dH45wHnlhDerfUIIJH21h4R_9PRPCG9WQKc8bSioQyDAt1Bbcb9_akjwFa6zZCxA-loCXT4829NK05CP31QYoALBG8PRrfkX1Yqpv4N2XD7fSZuYL19ylXSKf4gIa_GXHVIMCfl9EOJhbFH72RBmx7DnZx_fFwtDB5uhfZK7jksSD9-FvLOOR_B31n6gbOwRpKRw0hAOaxDQHXqVYgAb1Si-TeqWJ7g_uXw" 
+              alt="Chef"
+            />
+            <div className="absolute bottom-0 left-0 p-6 z-20 text-left">
+              <span className="font-urdu text-2xl block text-white">کھانا پکانا (خانسامہ)</span>
+              <h3 className="font-headline text-lg font-bold text-white">Food & Catering</h3>
+            </div>
+          </Link>
+
+          {/* Transport & Logistics */}
+          <Link to="/browse" className="md:col-span-2 relative group overflow-hidden rounded-lg bg-surface-container-lowest shadow-sm block">
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent z-10"></div>
+            <img 
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJlYEcuy-hibDy14wWb7nkE-obojQIxnQsraYDIs9SRh3QLwVSv1v6ldhEGa2jN9yqjGvkKxnoy7v8Xnq_TEONU8KueatkjoXnXeIU2bCuITD69hP0X-iHKs9Eo5eWxpNPpxFCCCCNj21-viqQSTr2vWepeX5_upWGiqmWo3FmvJ8Lso9ankTDJ-yEiiKN0f95mA3_wGeNtAJdfltsQuc6gDxunElauXzwnxnAg_zpKH-uxhrMVOoUqbqMVR3GZ9RQZrsrVVfLNak" 
+              alt="Logistics"
+            />
+            <div className="absolute inset-y-0 left-0 p-8 z-20 flex flex-col justify-center text-left">
+              <span className="font-urdu text-4xl block text-white leading-relaxed">ٹرانسپورٹ</span>
+              <h3 className="font-headline text-2xl font-bold text-white">Transport & Logistics</h3>
+              <p className="text-white/80 text-sm italic">Rickshaw, Driver, Delivery</p>
+            </div>
+          </Link>
+
+          {/* Home & Domestic */}
+          <Link to="/browse" className="relative group overflow-hidden rounded-lg bg-surface-container-lowest shadow-sm block">
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent z-10 opacity-60"></div>
+            <img 
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgbNy0fOl986W3T3NAAKDG9PL6ZabBNMomQ8CsOtyWrDTX7STW3Y5J2LfqEvfsifAC8ZfoJhTTpyb9XLoZBl0pxAdIOdSE45KdBojBd2LPQKkVqxEgTP6SDrFrKMql_42-O-ucuPNsDN571hZD8TNTvFPkeb66cdC-Cqm-Y4LGtiDb0k7ubCc_zu00rZU58kM-4xSJrtyCJtJy6VZ90-axEmBcEDVXolhXVuYknbl6Ze4CExJtKGBR3R63u0R0qN1uja86-ZdN1wk" 
+              alt="Domestic Help"
+            />
+            <div className="absolute bottom-0 left-0 p-6 z-20 text-left">
+              <span className="font-urdu text-2xl block text-white">گھریلو کام (دھوبی)</span>
+              <h3 className="font-headline text-lg font-bold text-white">Home & Domestic</h3>
+            </div>
+          </Link>
+
+          {/* Repair Services */}
+          <Link to="/browse" className="relative group overflow-hidden rounded-lg bg-surface-container-lowest shadow-sm block">
+            <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent z-10 opacity-60"></div>
+            <img 
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeKFo4eGmIr6bBnsahP92dyn1vGR6wPpBg56LG4DJpIKNAUzCPfJz_pw0_aTSLgS6vMabJ9D3AqMJ4OJZL0jsgcpn92E2Y_dl1JbYWUCzPCcmuPV64rbwebPAdRQjXsEJ_6qLhWm-1ReTw8991pCP75kAB1v2sM2U3PzOcZRRye_rT_yJcMYAM2vQ2OBkoXBnhllqjPDb1YSFYsaCX5voZc0SiMihRadkc4Hq9J4z4Tru1b7Ku0MgEiTySczuZBWUNTwYiPIeBYPI" 
+              alt="Repairman"
+            />
+            <div className="absolute bottom-0 left-0 p-6 z-20 text-left">
+              <span className="font-urdu text-2xl block text-white">مرمت و مرمت</span>
+              <h3 className="font-headline text-lg font-bold text-white">Repair Services</h3>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* Trust & Value Prop */}
+      <section className="bg-surface-container-low py-20">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+          <div className="relative">
+            <div className="absolute -top-10 -left-10 w-40 h-40 bg-secondary/10 rounded-full blur-3xl"></div>
+            <img 
+              className="rounded-lg shadow-2xl relative z-10 w-full grayscale-[30%] hover:grayscale-0 transition-all duration-500" 
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyoy6tMRs4oHFYinrWf9BRSXPZNeuCPgcmUbbFoic2ll52oRYrQ56TRDeyW16WisBQZ1T2-p7Ust7AQMvHwnCbv6jNoQGROIpGbmib_zL0ApYld__nUkGe1zMnXycDTNQ-YWVXfFvOk_-6FZXkxa-30KWZ3GzjobtsH6F_9emiP0yVumpjXp3YzpI2_yNEEJp1uXEkafEXfI7t37YAqx_XRCzNyW3H31yP0TFxreUzgSk-y-LGsyXVTCYtMXCB4zJCrCuX5XlwmfI" 
+              alt="Workers Shaking Hands"
+            />
+            <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-lg shadow-xl z-20 flex items-center space-x-4">
+              <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                <Verified className="text-white w-8 h-8" />
+              </div>
+              <div className="text-left">
+                <p className="font-bold text-on-surface">100% Verified</p>
+                <p className="text-xs text-on-surface-variant uppercase tracking-widest">Trust Guaranteed</p>
+              </div>
+            </div>
+          </div>
+          <div className="text-left">
+            <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-6 leading-tight">Your Work, <br/>Our Pride.</h2>
+            <p className="text-on-surface-variant text-lg mb-8 leading-relaxed">We connect the heartbeat of Pakistan's workforce with people who value quality craftsmanship. From our local barbers to master masons, every contract is a step towards a stronger community.</p>
+            <div className="space-y-6">
+              <div className="flex items-start space-x-4">
+                <div className="bg-primary/10 p-2 rounded-full">
+                  <CreditCard className="text-primary w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="font-bold">Transparent Earnings</h4>
+                  <p className="text-sm text-on-surface-variant">Direct payments, no hidden cuts for the artisan.</p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-4">
+                <div className="bg-secondary/10 p-2 rounded-full">
+                  <Star className="text-secondary w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="font-bold">Reliable Ratings</h4>
+                  <p className="text-sm text-on-surface-variant">Hire based on real community feedback and past work.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="max-w-7xl mx-auto px-6 py-20 text-center">
+        <div className="bg-primary-container rounded-lg p-12 relative overflow-hidden">
+          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
+          <h2 className="font-urdu text-5xl text-on-primary-container mb-6">آج ہی کام شروع کریں</h2>
+          <h2 className="font-headline text-4xl font-bold text-on-primary-container mb-8">Start Working with Contract-kar Today</h2>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <Link to="/post-job" className="bg-secondary text-white px-10 py-4 rounded-full font-bold text-lg shadow-xl hover:scale-105 active:scale-95 transition-all">
+              Post a Job
+            </Link>
+            <Link to="/browse" className="bg-white text-primary px-10 py-4 rounded-full font-bold text-lg shadow-xl hover:scale-105 active:scale-95 transition-all">
+              Find Work
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Home;

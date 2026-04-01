@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Browse Services | Contract-kar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Plus+Jakarta+Sans:wght@200..800&amp;family=Noto+Nastaliq+Urdu:wght@400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary": "#763036",
+                        "on-primary-fixed": "#002112",
+                        "secondary": "#875200",
+                        "secondary-container": "#fdaa40",
+                        "on-secondary-fixed-variant": "#673d00",
+                        "surface-container-high": "#ebe8e3",
+                        "surface-bright": "#fcf9f4",
+                        "surface-variant": "#e5e2dd",
+                        "secondary-fixed": "#ffddba",
+                        "on-primary-fixed-variant": "#005233",
+                        "tertiary-fixed": "#ffdada",
+                        "on-surface-variant": "#3f4942",
+                        "outline": "#6f7a72",
+                        "on-surface": "#1c1c19",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#ffb866",
+                        "primary-fixed-dim": "#8ad7aa",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#3d050e",
+                        "error-container": "#ffdad6",
+                        "background": "#fcf9f4",
+                        "inverse-surface": "#31302d",
+                        "tertiary-container": "#93474c",
+                        "primary-fixed": "#a5f3c5",
+                        "primary": "#005233",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#1a6b47",
+                        "on-secondary-fixed": "#2b1700",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#9be9bb",
+                        "surface": "#fcf9f4",
+                        "surface-container-low": "#f6f3ee",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dcdad5",
+                        "primary-container": "#1a6b47",
+                        "on-tertiary-container": "#ffcccd",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#8ad7aa",
+                        "on-secondary-container": "#6d4100",
+                        "outline-variant": "#bfc9c0",
+                        "inverse-on-surface": "#f3f0eb",
+                        "on-tertiary-fixed-variant": "#763036",
+                        "on-background": "#1c1c19",
+                        "surface-container": "#f0ede9",
+                        "tertiary-fixed-dim": "#ffb3b5",
+                        "surface-container-highest": "#e5e2dd"
+                    },
+                    fontFamily: {
+                        "headline": ["Newsreader"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"],
+                        "urdu": ["Noto Nastaliq Urdu"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .urdu-text { font-family: 'Noto Nastaliq Urdu', serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #fcf9f4; }
+        ::-webkit-scrollbar-thumb { background: #1a6b4733; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#fcf9f4] dark:bg-stone-900/80 backdrop-blur-md shadow-[0px_24px_48px_rgba(28,28,25,0.06)]">
+<nav class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="font-['Newsreader'] font-black text-[#1A6B47] dark:text-[#2d8d62] text-2xl tracking-tighter">Contract-kar</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#1A6B47] dark:text-[#2d8d62] border-b-2 border-[#D4881E] pb-1 font-medium hover:text-[#D4881E] transition-colors duration-300" href="#">Kaam Dhundo</a>
+<a class="text-stone-600 dark:text-stone-400 font-medium hover:text-[#D4881E] transition-colors duration-300" href="#">Kaam Do</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-stone-600 hover:text-[#1A6B47] transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-stone-600 hover:text-[#1A6B47] transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</nav>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-7xl mx-auto">
+<!-- Hero Search & Urdu Accent -->
+<section class="mb-12 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="font-headline italic text-4xl md:text-6xl text-primary tracking-tight mb-2">Find the Perfect Artisan</h1>
+<p class="text-stone-500 font-medium">Quality service providers for every household need.</p>
+</div>
+<div class="urdu-text text-[#D4881E] text-3xl leading-relaxed text-right">
+                کام ڈھونڈو۔ کام دو۔
+            </div>
+</section>
+<!-- Category Bento Grid -->
+<section class="mb-16">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+<!-- Category Card 1 -->
+<button class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest rounded-xl hover:shadow-xl hover:shadow-secondary/5 transition-all duration-500 border border-transparent hover:border-secondary/20">
+<div class="w-16 h-16 bg-surface-container-low rounded-full flex items-center justify-center mb-4 text-primary group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="construction">construction</span>
+</div>
+<span class="font-bold text-sm text-on-surface">Construction</span>
+<span class="urdu-text text-sm text-secondary-container mt-1">Mistri / مستری</span>
+</button>
+<!-- Category Card 2 -->
+<button class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest rounded-xl hover:shadow-xl hover:shadow-secondary/5 transition-all duration-500 border border-transparent hover:border-secondary/20">
+<div class="w-16 h-16 bg-surface-container-low rounded-full flex items-center justify-center mb-4 text-primary group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="plumbing">plumbing</span>
+</div>
+<span class="font-bold text-sm text-on-surface">Plumbing</span>
+<span class="urdu-text text-sm text-secondary-container mt-1">Plumber / پلمبر</span>
+</button>
+<!-- Category Card 3 -->
+<button class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest rounded-xl hover:shadow-xl hover:shadow-secondary/5 transition-all duration-500 border border-transparent hover:border-secondary/20">
+<div class="w-16 h-16 bg-surface-container-low rounded-full flex items-center justify-center mb-4 text-primary group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="bolt">bolt</span>
+</div>
+<span class="font-bold text-sm text-on-surface">Electrical</span>
+<span class="urdu-text text-sm text-secondary-container mt-1">Bijli / بجلی</span>
+</button>
+<!-- Category Card 4 -->
+<button class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest rounded-xl hover:shadow-xl hover:shadow-secondary/5 transition-all duration-500 border border-transparent hover:border-secondary/20">
+<div class="w-16 h-16 bg-surface-container-low rounded-full flex items-center justify-center mb-4 text-primary group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="format_paint">format_paint</span>
+</div>
+<span class="font-bold text-sm text-on-surface">Painting</span>
+<span class="urdu-text text-sm text-secondary-container mt-1">Rang / رنگ ساز</span>
+</button>
+<!-- Category Card 5 -->
+<button class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest rounded-xl hover:shadow-xl hover:shadow-secondary/5 transition-all duration-500 border border-transparent hover:border-secondary/20">
+<div class="w-16 h-16 bg-surface-container-low rounded-full flex items-center justify-center mb-4 text-primary group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="carpenter">carpenter</span>
+</div>
+<span class="font-bold text-sm text-on-surface">Carpentry</span>
+<span class="urdu-text text-sm text-secondary-container mt-1">Tarkhan / ترکھان</span>
+</button>
+<!-- Category Card 6 -->
+<button class="group flex flex-col items-center justify-center p-6 bg-surface-container-lowest rounded-xl hover:shadow-xl hover:shadow-secondary/5 transition-all duration-500 border border-transparent hover:border-secondary/20">
+<div class="w-16 h-16 bg-surface-container-low rounded-full flex items-center justify-center mb-4 text-primary group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined text-3xl" data-icon="cleaning_services">cleaning_services</span>
+</div>
+<span class="font-bold text-sm text-on-surface">Cleaning</span>
+<span class="urdu-text text-sm text-secondary-container mt-1">Safai / صفائی</span>
+</button>
+</div>
+</section>
+<!-- Search & Filter Bar -->
+<section class="mb-12">
+<div class="bg-surface-container-low rounded-lg p-6 flex flex-col lg:flex-row items-center gap-6">
+<!-- City Search -->
+<div class="relative w-full lg:w-1/3">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary">location_on</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-full py-4 pl-12 pr-6 focus:ring-2 focus:ring-primary/20 font-headline italic" placeholder="Select City (e.g. Lahore)" type="text"/>
+</div>
+<!-- Search Keyword -->
+<div class="relative w-full lg:w-1/3">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-full py-4 pl-12 pr-6 focus:ring-2 focus:ring-primary/20 font-headline italic" placeholder="Find a plumber, mason..." type="text"/>
+</div>
+<!-- Price Slider (Simplified) -->
+<div class="w-full lg:w-1/3 px-4">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-bold uppercase tracking-widest text-stone-500">Price Range</span>
+<span class="text-xs font-bold text-primary">Rs. 500 - 5000+</span>
+</div>
+<input class="w-full h-2 bg-surface-container-high rounded-full appearance-none cursor-pointer accent-primary" type="range"/>
+</div>
+</div>
+</section>
+<!-- Results Grid -->
+<section>
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-2xl font-bold tracking-tight">Available Professionals <span class="text-secondary ml-2">(124)</span></h2>
+<div class="flex items-center gap-2 text-sm font-bold text-stone-500 uppercase tracking-widest">
+                    Sort by: <span class="text-primary flex items-center cursor-pointer">Top Rated <span class="material-symbols-outlined text-sm ml-1">expand_more</span></span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Worker Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group hover:shadow-2xl hover:shadow-stone-900/5 transition-all duration-500">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="professional electrician with toolbelt standing confidently in front of a modern electrical panel soft workshop lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAheXXVGcR7JroSug5hemLfxNEfZlGF4XQpw1FQN4e_3-ZahwbYPgdBn973I9TwMADA5hpHbevsqOX3_LmbaQ7F62c55bchpCxk3CZlJ_73pQce1tcF5fpG_DbcdVkLETz-ShxYv9qDkHsnGIYlJ7V5epXJ-NozN5J5pfBqQfo6vpwytYV8BFJKthBH6iqoddmr0W1JabJRRfW_-3GVcdDBt4zbISWbyJ08BHAQpRGO2ji5eifOgg9eBIcwV1GfVl_2PNMIzt_B7kA"/>
+<div class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">verified</span> Verified
+                        </div>
+<div class="absolute bottom-4 right-4 bg-secondary text-white px-4 py-1 rounded-full text-sm font-bold shadow-lg">
+                            Rs. 1,200/hr
+                        </div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Ahmed Riaz</h3>
+<p class="text-sm text-stone-500 flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">handyman</span> Master Electrician</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-sm font-bold">4.9</span>
+</div>
+</div>
+<div class="flex gap-2 mb-6">
+<span class="px-3 py-1 bg-surface-container-low rounded-full text-[10px] font-medium text-stone-600">Switch Fix</span>
+<span class="px-3 py-1 bg-surface-container-low rounded-full text-[10px] font-medium text-stone-600">Rewiring</span>
+<span class="px-3 py-1 bg-surface-container-low rounded-full text-[10px] font-medium text-stone-600">UPS Setup</span>
+</div>
+<button class="w-full py-4 bg-primary text-white rounded-full font-bold text-sm hover:shadow-lg hover:shadow-primary/30 transition-all active:scale-95 duration-150">
+                            Book This Professional
+                        </button>
+</div>
+</div>
+<!-- Worker Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group hover:shadow-2xl hover:shadow-stone-900/5 transition-all duration-500">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="skilled artisan carpenter working in a woodshop with natural sunlight filtering through windows warm wood tones and sawdust" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApPoheauU-k1loXVE897x0abi1PE_YAwJqPFFy6rotqpRhdIlvrZWQ_rTLm15nOy0j0ZC-xSnx_CxihcCBtLHBoCH0-UKk2Z_xZQyppQGl3HlNgQoSlBDHzJjmXrQoM54iz8xU__o-j8K5nxPLNM_mV3Bi7GPIIoTD1K0x1jvBUSK9mLBSx3gk6Z7AClwKEM5M0Ciqtunr2b99k3rylEfvt7fLLAYclkpq1BCKLUznGBbdC0EHkedLClyrWrxPD1rASBsP9G-HOvI"/>
+<div class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">verified</span> Verified
+                        </div>
+<div class="absolute bottom-4 right-4 bg-secondary text-white px-4 py-1 rounded-full text-sm font-bold shadow-lg">
+                            Rs. 1,500/hr
+                        </div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Usman Ghani</h3>
+<p class="text-sm text-stone-500 flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">chair</span> Cabinet Specialist</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-sm font-bold">4.8</span>
+</div>
+</div>
+<div class="flex gap-2 mb-6">
+<span class="px-3 py-1 bg-surface-container-low rounded-full text-[10px] font-medium text-stone-600">Polishing</span>
+<span class="px-3 py-1 bg-surface-container-low rounded-full text-[10px] font-medium text-stone-600">Repair</span>
+<span class="px-3 py-1 bg-surface-container-low rounded-full text-[10px] font-medium text-stone-600">Custom Work</span>
+</div>
+<button class="w-full py-4 bg-primary text-white rounded-full font-bold text-sm hover:shadow-lg hover:shadow-primary/30 transition-all active:scale-95 duration-150">
+                            Book This Professional
+                        </button>
+</div>
+</div>
+<!-- Worker Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden group hover:shadow-2xl hover:shadow-stone-900/5 transition-all duration-500">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="professional house painter applying a clean coat of beige paint to an interior wall using a high-quality roller clean focused composition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7dH2zVjqAJOaqq-lHx2IUCily0jGr5qeueoC-fYCuPlO-FtbjwyEBNyjkFCyOfMPyKrwn_nLL63xcEpujOaqzMMdFA0ONvd4pgCzeiktB_utOW8eb68pQPAkNW51EPaHJ6XeS5lnVCV9xvV98vH0A4InmFzWWfxVE-cVcIpqVqBKzm-4fOYzcTfR26m-b5Cibo3zLb28cbca9TEOEGecCaZTgrSJSRPXRePvcHsZrlIkt3kaUqOewDuLEH_8GAO8N0opgKgHSHpI"/>
+<div class="absolute bottom-4 right-4 bg-secondary text-white px-4 py-1 rounded-full text-sm font-bold shadow-lg">
+                            Rs. 800/hr
+                        </div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Zahid Khan</h3>
+<p class="text-sm text-stone-500 flex items-center gap-1"><span class="material-symbols-outlined text-sm text-primary">brush</span> Professional Painter</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-sm font-bold">4.7</span>
+</div>
+</div>
+<div class="flex gap-2 mb-6">
+<span class="px-3 py-1 bg-surface-container-low rounded-full text-[10px] font-medium text-stone-600">Interior</span>
+<span class="px-3 py-1 bg-surface-container-low rounded-full text-[10px] font-medium text-stone-600">Wall Putty</span>
+<span class="px-3 py-1 bg-surface-container-low rounded-full text-[10px] font-medium text-stone-600">Texture</span>
+</div>
+<button class="w-full py-4 bg-primary text-white rounded-full font-bold text-sm hover:shadow-lg hover:shadow-primary/30 transition-all active:scale-95 duration-150">
+                            Book This Professional
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-end pb-4 px-4 bg-[#ffffff] dark:bg-stone-950 border-t-[0.5px] border-stone-200/15 shadow-[0_-10px_30px_rgba(0,0,0,0.04)] z-50">
+<a class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 p-2 hover:text-[#1A6B47] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#1A6B47] text-white rounded-full p-3 mb-2 scale-110 shadow-lg" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest mt-1">Categories</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 p-2 hover:text-[#1A6B47] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest mt-1">Post Job</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 p-2 hover:text-[#1A6B47] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest mt-1">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 p-2 hover:text-[#1A6B47] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-bold uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+</body></html>
