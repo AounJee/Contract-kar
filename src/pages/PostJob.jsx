@@ -1,11 +1,18 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { MapPin, Camera, ArrowRight, ArrowLeft, CheckCircle, Briefcase, DollarSign, Clock, Star, User, Phone, Mail, Calendar, Shield, Image, FileText, Tag, Layers, AlertCircle, Sparkles, Globe, Award, Wrench, Heart, Send } from 'lucide-react';
 import ToggleSlider from '../components/ToggleSlider';
+import { useAuth } from '../context/AuthContext'; // Need auth constraint
 
 const PostJob = () => {
   const [mode, setMode] = useState('post_job');
   const [step, setStep] = useState(1);
   const [budgetType, setBudgetType] = useState('fixed');
+  
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorText, setErrorText] = useState('');
 
   // Post a Job form state
   const [jobForm, setJobForm] = useState({
@@ -58,6 +65,62 @@ const PostJob = () => {
 
   const updateServiceForm = (field, value) => {
     setServiceForm(prev => ({ ...prev, [field]: value }));
+  };
+
+  const submitJob = async () => {
+    if (!user) {
+      setErrorText('You must be logged in to post a job.');
+      return;
+    }
+    setIsSubmitting(true);
+    setErrorText('');
+    try {
+      const payload = { ...jobForm, budgetAmount: Number(jobForm.budgetAmount) || 0 };
+      if (jobForm.budgetMax) payload.budgetMax = Number(jobForm.budgetMax);
+      
+      const res = await fetch('/api/jobs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to post job');
+      navigate(`/job/${data.data._id}`);
+    } catch (err) {
+      setErrorText(err.message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const submitService = async (e) => {
+    e.preventDefault();
+    if (!user) {
+      setErrorText('You must be logged in to list a service.');
+      return;
+    }
+    const termsEl = document.getElementById('service-terms');
+    if (!termsEl || !termsEl.checked) {
+       setErrorText('You must accept the terms first.');
+       return;
+    }
+    setIsSubmitting(true);
+    setErrorText('');
+    try {
+      const payload = { ...serviceForm, basePrice: Number(serviceForm.basePrice) || 0 };
+      const res = await fetch('/api/services', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to list service');
+      navigate(`/worker/${data.data._id}`);
+    } catch (err) {
+      setErrorText(err.message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const categories = [
@@ -471,7 +534,7 @@ const PostJob = () => {
 
   // ========== LIST YOUR SERVICE — FULL FORM ==========
   const renderServiceForm = () => (
-    <form className="space-y-10">
+    <form className="space-y-10" onSubmit={submitService}>
       {/* SECTION 1: Personal Information */}
       <div className="space-y-6">
         <div className="flex items-center gap-3 mb-2">
@@ -920,29 +983,36 @@ const PostJob = () => {
       </div>
 
       {/* CTA Button */}
+      {errorText && <div className="text-error text-sm font-bold p-3 bg-error/10 border border-error/20 rounded-md">{errorText}</div>}
       <button 
-        className="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-5 rounded-full text-xl font-bold shadow-xl flex items-center justify-center gap-3 transition-transform active:scale-95 hover:shadow-2xl group" 
+        disabled={isSubmitting}
+        onClick={submitService}
+        className="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-5 rounded-full text-xl font-bold shadow-xl flex items-center justify-center gap-3 transition-transform active:scale-95 hover:shadow-2xl group disabled:opacity-50" 
         type="button"
       >
-        <span>List My Service</span>
-        <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+        <span>{isSubmitting ? 'Submitting...' : 'List My Service'}</span>
+        {!isSubmitting && <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />}
       </button>
     </form>
   );
 
   return (
     <main className="pt-28 pb-20 px-6 max-w-3xl mx-auto">
-      {/* Editorial Header */}
-      <div className="text-center mb-12">
-        <h1 className="text-5xl md:text-6xl font-headline font-bold tracking-tight mb-4">
-          {mode === 'post_job' ? 'Grow your world.' : 'Share your craft.'}
-        </h1>
-        <p className="text-lg text-on-surface-variant font-medium">
-          {mode === 'post_job' 
-            ? 'Find the right professional for your next project.' 
-            : 'Register as a professional and start earning today.'}
-        </p>
-        <p className="font-urdu text-primary text-2xl mt-4">Kaam Dhundo. Kaam Do.</p>
+      {/* Editorial Header — matching Kaam Dhundo page style */}
+      <div className="mb-12 text-left flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="text-left">
+          <h1 className="font-headline italic text-4xl md:text-6xl text-primary tracking-tight mb-2">
+            {mode === 'post_job' ? 'Post a Job, Grow Your World' : 'Share Your Craft'}
+          </h1>
+          <p className="text-stone-500 font-medium">
+            {mode === 'post_job' 
+              ? 'Find the right professional for your next project.' 
+              : 'Register as a professional and start earning today.'}
+          </p>
+        </div>
+        <div className="urdu-text text-[#D4881E] text-3xl leading-relaxed text-right">
+          کام ڈھونڈو۔ کام دو۔
+        </div>
       </div>
 
       {/* Mode Toggle */}
@@ -999,11 +1069,13 @@ const PostJob = () => {
             {step === 3 && renderJobStep3()}
 
             {/* Navigation Buttons */}
+            {errorText && mode === 'post_job' && step === 3 && <div className="text-error text-sm font-bold p-3 bg-error/10 border border-error/20 rounded-md">{errorText}</div>}
             <div className="flex gap-4">
               {step > 1 && (
                 <button 
-                  className="flex-1 bg-surface-container-high text-on-surface py-5 rounded-full text-lg font-bold shadow-md flex items-center justify-center gap-3 transition-all active:scale-95 hover:bg-surface-container-highest group" 
+                  className="flex-1 bg-surface-container-high text-on-surface py-5 rounded-full text-lg font-bold shadow-md flex items-center justify-center gap-3 transition-all active:scale-95 hover:bg-surface-container-highest group disabled:opacity-50" 
                   type="button"
+                  disabled={isSubmitting}
                   onClick={() => setStep(step - 1)}
                 >
                   <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
@@ -1011,19 +1083,24 @@ const PostJob = () => {
                 </button>
               )}
               <button 
-                className={`flex-1 bg-gradient-to-r from-primary to-primary-container text-on-primary py-5 rounded-full text-xl font-bold shadow-xl flex items-center justify-center gap-3 transition-all active:scale-95 hover:shadow-2xl group ${step === 1 ? 'w-full' : ''}`}
+                disabled={isSubmitting}
+                className={`flex-1 bg-gradient-to-r from-primary to-primary-container text-on-primary py-5 rounded-full text-xl font-bold shadow-xl flex items-center justify-center gap-3 transition-all active:scale-95 hover:shadow-2xl group ${step === 1 ? 'w-full' : ''} disabled:opacity-50`}
                 type="button"
                 onClick={() => {
-                  if (step < 3) setStep(step + 1);
-                  // Step 3 submit logic would go here
+                  if (step < 3) {
+                     setStep(step + 1);
+                     setErrorText('');
+                  } else {
+                     submitJob();
+                  }
                 }}
               >
-                <span>{step === 3 ? 'Confirm & Post Job' : 'Continue'}</span>
-                {step === 3 ? (
+                <span>{isSubmitting ? 'Processing...' : (step === 3 ? 'Confirm & Post Job' : 'Continue')}</span>
+                {!isSubmitting && (step === 3 ? (
                   <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 ) : (
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                )}
+                ))}
               </button>
             </div>
           </form>

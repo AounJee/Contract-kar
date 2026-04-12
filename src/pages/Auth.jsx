@@ -1,10 +1,53 @@
 import React, { useState } from 'react';
-import { ArrowRight, Mail, Lock, CheckCircle, Globe, Headphones, UserCheck, ShieldCheck } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, ArrowLeft, Mail, Lock, CheckCircle, Headphones, UserCheck } from 'lucide-react';
 import ToggleSlider from '../components/ToggleSlider';
+import { useAuth } from '../context/AuthContext';
 
 const Auth = () => {
   const [mode, setMode] = useState('login');
   const [role, setRole] = useState('worker');
+
+  // Form State
+  const [fullName, setFullName] = useState('');
+  const [identity, setIdentity] = useState(''); // email/phone
+  const [password, setPassword] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const { login, register } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setErrorMsg('');
+    setIsSubmitting(true);
+    
+    // Convert identity to basic validation schema mapping
+    const isEmail = identity.includes('@');
+    
+    let res;
+    if (mode === 'login') {
+      res = await login(identity, password); // We support exact email currently by the backend schema login
+    } else {
+      const userData = {
+        fullName,
+        email: isEmail ? identity : undefined,
+        phone: !isEmail ? identity : '0300-0000000', // Mocking basic phone rule if they provided email instead
+        password,
+        role
+      };
+      res = await register(userData);
+    }
+    
+    setIsSubmitting(false);
+
+    if (res?.success) {
+      navigate('/');
+    } else {
+      setErrorMsg(res?.message || 'Authentication failed. Make sure your credentials are correct.');
+    }
+  };
 
   return (
     <main className="min-h-screen flex flex-col md:flex-row bg-background">
@@ -16,7 +59,7 @@ const Auth = () => {
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary-container opacity-20 rounded-full blur-[120px] -ml-48 -mb-48"></div>
         <div className="relative z-10 max-w-xl">
           <div className="mb-12 inline-block">
-            <span className="text-4xl font-headline italic font-bold text-on-primary tracking-tight">Contract-kar</span>
+            <Link to="/" className="text-4xl font-headline italic font-bold text-on-primary tracking-tight hover:opacity-80 transition-opacity">Contract-kar</Link>
           </div>
           <h1 className="text-5xl lg:text-7xl font-headline font-bold text-on-primary leading-tight mb-8">
             Empowering the <span className="italic text-secondary-fixed">Modern Artisan</span> of Pakistan.
@@ -57,6 +100,16 @@ const Auth = () => {
       {/* Right Side: Interaction Canvas */}
       <section className="flex-1 bg-surface flex flex-col items-center justify-center p-6 md:p-12 lg:p-24 relative overflow-y-auto">
         <div className="w-full max-w-md space-y-10 text-left">
+          
+          {/* Back to Home — Mobile & Desktop */}
+          <Link 
+            to="/" 
+            className="inline-flex items-center gap-2 text-sm font-bold text-on-surface-variant hover:text-primary transition-colors group"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            Back to Home
+          </Link>
+
           {/* Header Switcher */}
           <div className="flex flex-col gap-6">
             <ToggleSlider 
@@ -65,7 +118,10 @@ const Auth = () => {
                 { label: 'Sign Up', value: 'signup' }
               ]}
               activeOption={mode}
-              onChange={setMode}
+              onChange={(value) => {
+                setMode(value);
+                setErrorMsg('');
+              }}
               className="w-full"
             />
             <div className="space-y-1">
@@ -76,12 +132,18 @@ const Auth = () => {
                 {mode === 'login' ? 'Please enter your details to continue.' : 'Join the modern artisan marketplace.'}
               </p>
             </div>
+            {errorMsg && (
+              <div className="p-3 mb-2 text-sm text-error bg-error/10 border border-error/20 rounded-lg">
+                {errorMsg}
+              </div>
+            )}
           </div>
 
-          {/* Role Selection Only for Signup (NEW) */}
+          {/* Role Selection Only for Signup */}
           {mode === 'signup' && (
             <div className="grid grid-cols-2 gap-4 animate-in fade-in slide-in-from-top-1">
               <button 
+                type="button"
                 onClick={() => setRole('worker')}
                 className={`relative flex flex-col p-4 rounded-xl border-2 transition-all text-left ${role === 'worker' ? 'bg-primary/5 border-primary shadow-sm' : 'bg-surface-container-low border-transparent hover:border-outline-variant'}`}
               >
@@ -91,6 +153,7 @@ const Auth = () => {
                 {role === 'worker' && <CheckCircle className="absolute top-2 right-2 w-4 h-4 text-primary" />}
               </button>
               <button 
+                type="button"
                 onClick={() => setRole('client')}
                 className={`relative flex flex-col p-4 rounded-xl border-2 transition-all text-left ${role === 'client' ? 'bg-secondary/5 border-secondary shadow-sm' : 'bg-surface-container-low border-transparent hover:border-outline-variant'}`}
               >
@@ -103,7 +166,7 @@ const Auth = () => {
           )}
 
           {/* Form Section */}
-          <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+          <form className="space-y-6" onSubmit={handleSubmit}>
             <div className="space-y-4">
               {mode === 'signup' && (
                  <div className="group animate-in fade-in">
@@ -111,6 +174,9 @@ const Auth = () => {
                    Full Name
                  </label>
                  <input 
+                   required
+                   value={fullName}
+                   onChange={e => setFullName(e.target.value)}
                    className="w-full bg-surface-container-lowest border-none ring-1 ring-surface-container-highest rounded-full px-6 py-4 focus:ring-2 focus:ring-primary transition-all placeholder:text-on-surface-variant/40" 
                    placeholder="e.g., Ahmed Ali" 
                    type="text"
@@ -119,15 +185,18 @@ const Auth = () => {
               )}
               <div className="group">
                 <label className="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-2 ml-1" htmlFor="identity">
-                  Phone or Email
+                  Email
                 </label>
                 <div className="relative">
                   <Mail className="absolute left-6 top-1/2 -translate-y-1/2 text-on-surface-variant/40 w-5 h-5" />
                   <input 
+                    required
+                    value={identity}
+                    onChange={e => setIdentity(e.target.value)}
                     className="w-full bg-surface-container-lowest border-none ring-1 ring-surface-container-highest rounded-full px-14 py-4 focus:ring-2 focus:ring-primary transition-all placeholder:text-on-surface-variant/40 placeholder:italic" 
                     id="identity" 
-                    placeholder="03xx-xxxxxxx or email@example.com" 
-                    type="text"
+                    placeholder="email@example.com" 
+                    type="email"
                   />
                 </div>
               </div>
@@ -141,6 +210,9 @@ const Auth = () => {
                 <div className="relative">
                   <Lock className="absolute left-6 top-1/2 -translate-y-1/2 text-on-surface-variant/40 w-5 h-5" />
                   <input 
+                    required
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
                     className="w-full bg-surface-container-lowest border-none ring-1 ring-surface-container-highest rounded-full px-14 py-4 focus:ring-2 focus:ring-primary transition-all placeholder:text-on-surface-variant/40" 
                     id="password" 
                     placeholder="••••••••" 
@@ -151,9 +223,9 @@ const Auth = () => {
             </div>
             
             <div className="space-y-4">
-              <button className="w-full py-4 px-8 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-full font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 group" type="submit">
-                <span>{mode === 'login' ? 'Sign In' : 'Create Account'}</span>
-                <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+              <button disabled={isSubmitting} className="w-full py-4 px-8 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-full font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 group disabled:opacity-50" type="submit">
+                <span>{isSubmitting ? 'Processing...' : (mode === 'login' ? 'Sign In' : 'Create Account')}</span>
+                {!isSubmitting && <ArrowRight className="group-hover:translate-x-1 transition-transform" />}
               </button>
               
               <div className="relative flex items-center py-4">

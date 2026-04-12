@@ -1,32 +1,49 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Calendar, Clock, CheckCircle, Star, Share2, MapPin } from 'lucide-react';
 
 const JobListing = () => {
   const { id } = useParams();
+  const [jobData, setJobData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const fetchJob = async () => {
+      try {
+        const res = await fetch(`/api/jobs/${id}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to fetch job');
+        setJobData(data.data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchJob();
+  }, [id]);
+
+  if (loading) return <div className="pt-32 text-center text-xl font-medium animate-pulse">Loading job detail...</div>;
+  if (error) return <div className="pt-32 text-center text-xl text-error">{error}</div>;
+  if (!jobData) return <div className="pt-32 text-center text-xl">Job not found.</div>;
 
   const job = {
-    title: 'Complete Smart Home Water System Installation',
-    budget: 'PKR 20,000 – 35,000',
-    category: 'Plumbing & Maintenance',
-    location: 'Lahore, PK',
-    posted: '2 hours ago',
-    timeline: '1 Week',
-    description: 'We are looking for an experienced master plumber with specific expertise in smart home water management systems. The project involves retrofitting an existing villa with IoT-enabled sensors and a centralized filtration unit. This is a high-precision job that requires attention to detail and modern tooling.',
-    requirements: [
-      'Installation of smart leak detection sensors across three floors.',
-      'Integration of the main supply line with an automated shut-off valve.',
-      'Replacement of outdated copper piping with high-grade PPR components where necessary.',
-      'Testing and calibration of the flow monitoring dashboard.'
-    ],
+    title: jobData.title,
+    budget: `PKR ${jobData.budgetAmount?.toLocaleString()}`,
+    category: jobData.category,
+    location: jobData.location,
+    posted: new Date(jobData.createdAt).toLocaleDateString(),
+    timeline: jobData.urgency,
+    description: jobData.description,
+    requirements: jobData.specialInstructions ? [jobData.specialInstructions] : ['No special instructions provided'],
     client: {
-      name: 'Zain Ul Abedin',
-      rating: 4.9,
-      postedJobs: 12,
-      memberSince: 'March 2022',
-      applicants: 8,
-      hireRate: '92%',
-      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBcZem5N8O9LZ86VldkYEp1u8wzAB2Bwi--Qu8XFuVXTHtrKYJ0QgcBJTYEW-shh4e8bGVTYtHz61XeyoZr3vF8X0-JUKG4pp1D4mNARCBCvbZ-tJr_YTy4Rc1V67XOEbyy8Q_tfSEk9tWE9oQOMJBLN20sLy6tZbCDWDb4Ot0hDMNBqsTKnFiFQJDEm0gGpjsUUMQW7O1j_eZpAkBGX-69SXVYzuZDReXaCQFO1ZXufH9d90WpXPYAYQ9vdyuSjA1N71MEQP0pdI0'
+      name: jobData.postedBy?.fullName || 'Client',
+      rating: 5.0,
+      postedJobs: 1,
+      memberSince: '2026',
+      applicants: jobData.proposals?.length || 0,
+      image: jobData.postedBy?.profilePhoto || null
     }
   };
 
@@ -38,7 +55,7 @@ const JobListing = () => {
           {/* Header Section */}
           <div className="space-y-4">
             <div className="flex flex-wrap gap-3">
-              <span className="bg-secondary text-on-primary px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Premium Listing</span>
+              <span className="bg-secondary text-on-primary px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Job Listing</span>
               <span className="bg-surface-container-high text-on-surface-variant px-4 py-1 rounded-full text-xs font-semibold tracking-wide">{job.category}</span>
               <span className="bg-surface-container-high text-on-surface-variant px-4 py-1 rounded-full text-xs font-semibold tracking-wide">{job.location}</span>
             </div>
@@ -86,13 +103,13 @@ const JobListing = () => {
                     <span className="text-on-surface-variant font-body">{req}</span>
                   </li>
                 ))}
-              </ul>
-            </section>
             <div className="pt-8 border-t border-outline-variant/20">
               <p className="font-urdu text-3xl text-primary text-center leading-loose">
                 Kaam Dhundo. Kaam Do.
               </p>
             </div>
+              </ul>
+            </section>
           </div>
         </div>
 
@@ -101,8 +118,12 @@ const JobListing = () => {
           {/* Client Profile Card */}
           <div className="bg-surface-container-lowest p-6 rounded-lg shadow-sm border border-outline-variant/10">
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-16 h-16 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant/20">
-                <img alt={job.client.name} className="w-full h-full object-cover" src={job.client.image} />
+              <div className="w-16 h-16 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant/20 flex items-center justify-center">
+                {job.client.image ? (
+                  <img alt={job.client.name} className="w-full h-full object-cover" src={job.client.image} />
+                ) : (
+                  <span className="material-symbols-outlined text-stone-400" style={{fontSize:'32px'}}>person</span>
+                )}
               </div>
               <div>
                 <h4 className="font-headline text-lg">{job.client.name}</h4>
@@ -120,22 +141,8 @@ const JobListing = () => {
                 <p className="text-[10px] uppercase font-bold text-on-surface-variant mt-2">Rating</p>
               </div>
               <div className="bg-surface-container-low p-4 rounded-DEFAULT text-center">
-                <p className="text-2xl font-headline text-primary">{job.client.postedJobs}</p>
-                <p className="text-[10px] uppercase font-bold text-on-surface-variant mt-3">Jobs Posted</p>
-              </div>
-            </div>
-            <div className="space-y-4 font-body">
-              <div className="flex justify-between items-center text-sm">
-                <span className="text-on-surface-variant">Member Since</span>
-                <span className="font-medium">{job.client.memberSince}</span>
-              </div>
-              <div className="flex justify-between items-center text-sm">
-                <span className="text-on-surface-variant">Applicants</span>
-                <span className="font-medium text-secondary">{job.client.applicants} Applied</span>
-              </div>
-              <div className="flex justify-between items-center text-sm">
-                <span className="text-on-surface-variant">Hire Rate</span>
-                <span className="font-medium">{job.client.hireRate}</span>
+                <p className="text-2xl font-headline text-primary">{job.client.applicants}</p>
+                <p className="text-[10px] uppercase font-bold text-on-surface-variant mt-3">Applicants</p>
               </div>
             </div>
           </div>
@@ -143,11 +150,9 @@ const JobListing = () => {
           {/* Location Map */}
           <div className="bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/10">
             <div className="h-48 bg-surface-container-high relative flex items-center justify-center overflow-hidden">
-              <img alt="Map view" className="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMA-9vZ8LhbMlY73_qdpm2g4p3KuPBHLCMd3BPmdz5S1oTAhKqI-bUTyft0R1qXeNjgDyAfAh7zTuI-wCYIvnTaR1Hee6BW2BaeZ8f3rI5Qld4Qx6N1O1bBv06oC-fc5BUogqg3ugh5s7nEkKUBqXd26eHh5Ayhs5vu0FjPGY3nn9yhS6A9-WBysoBASjTheNlhDdb12yyotEV6YUtxrLHYWDX_-0PT925cdmtwx2Dje9PSqrp6X_TgQszV1f8m5rCoEHYSuf6de4" />
-              <div className="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 to-transparent"></div>
               <div className="absolute bottom-4 left-4 flex items-center gap-2">
                 <MapPin className="text-primary w-4 h-4" />
-                <span className="text-xs font-bold uppercase tracking-wider">Gulberg III, Lahore</span>
+                <span className="text-xs font-bold uppercase tracking-wider">{job.location}</span>
               </div>
             </div>
           </div>

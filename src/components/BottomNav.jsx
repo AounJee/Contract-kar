@@ -10,7 +10,7 @@ const BottomNav = () => {
     { icon: Grid, label: 'Categories', path: '/browse' },
     { icon: PlusCircle, label: 'Post Job', path: '/post-job' },
     { icon: FileText, label: 'Bookings', path: '#' },
-    { icon: User, label: 'Profile', path: '/auth' },
+    { icon: User, label: 'Profile', path: '/settings' },
   ];
 
   return (

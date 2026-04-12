@@ -6,6 +6,7 @@ import JobListing from './pages/JobListing';
 import WorkerProfile from './pages/WorkerProfile';
 import PostJob from './pages/PostJob';
 import Auth from './pages/Auth';
+import Settings from './pages/Settings';
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
           <Route path="job/:id" element={<JobListing />} />
           <Route path="worker/:id" element={<WorkerProfile />} />
           <Route path="post-job" element={<PostJob />} />
+          <Route path="settings" element={<Settings />} />
           <Route path="auth" element={<Auth />} />
         </Route>
       </Routes>
