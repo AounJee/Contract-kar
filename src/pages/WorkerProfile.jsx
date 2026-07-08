@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Star, Verified, MapPin, History, Construction, Paintbrush, Grid, Phone, MessageSquare, CheckCircle } from 'lucide-react';
+import { WorkerProfileSkeleton } from '../components/Skeletons';
+import { WhatsAppIcon } from '../components/BrandIcons';
 
 const WorkerProfile = () => {
   const { id } = useParams();
@@ -24,7 +26,7 @@ const WorkerProfile = () => {
     fetchService();
   }, [id]);
 
-  if (loading) return <div className="pt-32 text-center text-xl font-medium animate-pulse">Loading worker profile...</div>;
+  if (loading) return <WorkerProfileSkeleton />;
   if (error) return <div className="pt-32 text-center text-xl text-error">{error}</div>;
   if (!service) return <div className="pt-32 text-center text-xl">Service not found.</div>;
 
@@ -55,8 +57,8 @@ const WorkerProfile = () => {
             {worker.image ? (
               <img alt={worker.name} className="w-full h-full object-cover" src={worker.image} />
             ) : (
-              <div className="w-full h-full bg-stone-200 dark:bg-stone-800 flex items-center justify-center">
-                 <span className="material-symbols-outlined text-stone-400" style={{fontSize: '120px'}}>person</span>
+              <div className="w-full h-full bg-surface-container-high flex items-center justify-center">
+                 <span className="material-symbols-outlined text-outline-variant" style={{fontSize: '120px'}}>person</span>
               </div>
             )}
           </div>
@@ -106,13 +108,13 @@ const WorkerProfile = () => {
 
       {/* Main Actions */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16">
-        <button className="bg-gradient-to-r from-primary to-primary-container text-on-primary py-5 rounded-full font-bold text-lg flex items-center justify-center gap-3 shadow-lg active:scale-95 transition-transform hover:shadow-xl">
+        <button className="bg-gradient-to-r from-primary to-primary-container text-on-primary py-5 rounded-full font-bold text-lg flex items-center justify-center gap-3 shadow-lg active:scale-95 transition-transform hover:shadow-xl hover:-translate-y-0.5 duration-200">
           <Phone size={24} />
           Call {worker.name}
         </button>
-        <button className="bg-surface-container-lowest text-primary border-2 border-primary/10 py-5 rounded-full font-bold text-lg flex items-center justify-center gap-3 hover:bg-surface-container-low active:scale-95 transition-transform">
-          <MessageSquare size={24} />
-          Message
+        <button className="bg-[#25D366] text-white py-5 rounded-full font-bold text-lg flex items-center justify-center gap-3 shadow-lg shadow-[#25D366]/25 hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
+          <WhatsAppIcon className="w-6 h-6" />
+          WhatsApp
         </button>
       </section>
 
@@ -125,7 +127,7 @@ const WorkerProfile = () => {
           </div>
           <div className="bg-surface-container-lowest p-8 rounded-lg shadow-sm border border-outline-variant/20 flex flex-col items-center justify-center text-center">
              <h2 className="text-lg font-bold text-on-surface-variant uppercase tracking-widest mb-4">Base Pricing</h2>
-             <p className="text-5xl font-headline font-black text-primary mb-2">Rs. {worker.basePrice}</p>
+             <p className="text-5xl font-headline font-black text-primary mb-2">Rs. {worker.basePrice?.toLocaleString()}</p>
              <p className="text-on-surface font-medium uppercase tracking-widest bg-secondary/10 text-secondary px-4 py-1 rounded-full">{worker.priceType}</p>
           </div>
       </div>

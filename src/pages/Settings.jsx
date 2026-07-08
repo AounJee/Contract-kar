@@ -573,16 +573,16 @@ const Settings = () => {
             </button>
             <button
               type="button"
-              onClick={() => setDarkMode(true)}
-              className={`flex items-center gap-3 p-4 rounded-xl border-2 transition-all ${
-                darkMode ? 'border-primary bg-primary/5' : 'border-outline-variant/15 hover:border-primary/30'
-              }`}
+              disabled
+              title="Dark mode is coming soon"
+              className="relative flex items-center gap-3 p-4 rounded-xl border-2 border-outline-variant/15 opacity-60 cursor-not-allowed"
             >
-              <Moon className={`w-6 h-6 ${darkMode ? 'text-primary' : 'text-on-surface-variant'}`} />
+              <Moon className="w-6 h-6 text-on-surface-variant" />
               <div className="text-left">
                 <p className="font-bold text-sm">Dark</p>
                 <p className="text-[10px] text-on-surface-variant">Easy on the eyes</p>
               </div>
+              <span className="absolute top-2 right-2 text-[9px] font-bold uppercase tracking-wider bg-secondary/15 text-secondary px-1.5 py-0.5 rounded-full">Soon</span>
             </button>
           </div>
         </div>
@@ -642,9 +642,9 @@ const Settings = () => {
             Back
           </button>
           <h1 className="font-headline italic text-4xl md:text-5xl text-primary tracking-tight mb-2">Account Settings</h1>
-          <p className="text-stone-500 font-medium">Manage your profile, security, and preferences.</p>
+          <p className="text-on-surface-variant font-medium">Manage your profile, security, and preferences.</p>
         </div>
-        <div className="urdu-text text-[#D4881E] text-3xl leading-relaxed text-right">
+        <div className="urdu-text text-secondary text-3xl leading-relaxed text-right">
           ترتیبات
         </div>
       </div>

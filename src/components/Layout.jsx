@@ -12,7 +12,8 @@ const Layout = () => {
     <div className="relative min-h-screen bg-background">
       <AnimatedBackground />
       {!isAuthPage && <Header />}
-      <main className="relative z-10">
+      {/* key on pathname replays the enter animation on every route change */}
+      <main key={location.pathname} className="relative z-10 page-enter">
         <Outlet />
       </main>
       {!isAuthPage && <BottomNav />}

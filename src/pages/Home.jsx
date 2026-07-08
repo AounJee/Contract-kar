@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Construction, Scissors, Utensils, Truck, Home as HomeIcon, Settings, Verified, CreditCard, Star, Briefcase, MapPin, ArrowRight, Search, Shield, ChevronRight, Sparkles, Zap } from 'lucide-react';
 import ToggleSlider from '../components/ToggleSlider';
+import Reveal from '../components/Reveal';
 
 const Home = () => {
   const [intent, setIntent] = useState('need_work');
@@ -107,7 +108,7 @@ const Home = () => {
 
       {/* Visual Category Grid (Bento Style) */}
       <section className="max-w-7xl mx-auto px-6 mb-20">
-        <div className="flex items-end justify-between mb-8 text-left">
+        <Reveal className="flex items-end justify-between mb-8 text-left">
           <div>
             <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary tracking-tight">Browse by Category</h2>
             <p className="text-on-surface-variant mt-1">Find the right professional for your needs</p>
@@ -115,7 +116,7 @@ const Home = () => {
           <Link to="/browse" className="hidden md:inline-flex items-center gap-1 text-secondary font-bold text-sm hover:gap-2 transition-all">
             View All <ChevronRight className="w-4 h-4" />
           </Link>
-        </div>
+        </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-4 md:row-span-3 gap-4">
           {/* Construction & Trades */}
           <Link to="/browse" className="md:col-span-2 md:row-span-2 relative group overflow-hidden rounded-2xl bg-surface-container-lowest shadow-md hover:shadow-xl transition-all border border-transparent hover:border-secondary/30 block">
@@ -210,27 +211,35 @@ const Home = () => {
 
       {/* How It Works  */}
       <section className="max-w-7xl mx-auto px-6 mb-20">
-        <div className="text-center mb-12">
+        <Reveal className="text-center mb-12">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary tracking-tight mb-2">How It Works</h2>
           <p className="text-on-surface-variant">Get started in three simple steps</p>
-        </div>
+        </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             { step: '01', icon: Search, title: 'Search & Browse', desc: 'Find the right professional by category, location, or service type. Compare ratings and reviews.', color: 'primary' },
             { step: '02', icon: Shield, title: 'Book with Confidence', desc: 'Connect directly with verified workers. Discuss your needs and agree on transparent pricing.', color: 'secondary' },
             { step: '03', icon: Sparkles, title: 'Get It Done', desc: 'Job gets completed to your satisfaction. Rate and review to help the community grow.', color: 'primary' },
-          ].map((item, i) => (
-            <div key={i} className="bg-surface-container-lowest rounded-2xl p-8 shadow-md shadow-stone-900/5 border border-outline-variant/10 text-left hover:shadow-lg hover:border-primary/15 transition-all group">
+          ].map((item, i) => {
+            // Static class map — Tailwind can't see runtime-built `bg-${color}` names.
+            const c = item.color === 'secondary'
+              ? { wrap: 'bg-secondary/10 group-hover:bg-secondary', icon: 'text-secondary' }
+              : { wrap: 'bg-primary/10 group-hover:bg-primary', icon: 'text-primary' };
+            return (
+            <Reveal key={i} delay={i * 120} className="h-full">
+            <div className="h-full bg-surface-container-lowest rounded-2xl p-8 shadow-md shadow-stone-900/5 border border-outline-variant/10 text-left hover:shadow-lg hover:-translate-y-1 hover:border-primary/15 transition-all duration-300 group">
               <div className="flex items-center gap-4 mb-5">
-                <div className={`w-12 h-12 rounded-xl bg-${item.color}/10 flex items-center justify-center group-hover:bg-${item.color} transition-colors`}>
-                  <item.icon className={`text-${item.color} w-5 h-5 group-hover:text-white transition-colors`} />
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${c.wrap}`}>
+                  <item.icon className={`${c.icon} w-5 h-5 group-hover:text-white transition-colors`} />
                 </div>
                 <span className="font-headline text-4xl font-bold text-outline-variant/30">{item.step}</span>
               </div>
               <h3 className="font-bold text-lg text-on-surface mb-2">{item.title}</h3>
               <p className="text-sm text-on-surface-variant leading-relaxed">{item.desc}</p>
             </div>
-          ))}
+            </Reveal>
+            );
+          })}
         </div>
       </section>
 
@@ -292,7 +301,7 @@ const Home = () => {
 
       {/* CTA Section */}
       <section className="max-w-7xl mx-auto px-6 py-20 text-center">
-        <div className="bg-primary rounded-2xl p-12 md:p-16 relative overflow-hidden">
+        <Reveal className="bg-primary rounded-2xl p-12 md:p-16 relative overflow-hidden block">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_30%_20%,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
           <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-secondary/20 blur-3xl"></div>
           <h2 className="font-urdu text-4xl md:text-5xl text-white/90 mb-4 relative z-10">آج ہی کام شروع کریں</h2>
@@ -306,7 +315,7 @@ const Home = () => {
               Find Work
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

@@ -1004,13 +1004,13 @@ const PostJob = () => {
           <h1 className="font-headline italic text-4xl md:text-6xl text-primary tracking-tight mb-2">
             {mode === 'post_job' ? 'Post a Job, Grow Your World' : 'Share Your Craft'}
           </h1>
-          <p className="text-stone-500 font-medium">
-            {mode === 'post_job' 
-              ? 'Find the right professional for your next project.' 
+          <p className="text-on-surface-variant font-medium">
+            {mode === 'post_job'
+              ? 'Find the right professional for your next project.'
               : 'Register as a professional and start earning today.'}
           </p>
         </div>
-        <div className="urdu-text text-[#D4881E] text-3xl leading-relaxed text-right">
+        <div className="urdu-text text-secondary text-3xl leading-relaxed text-right">
           کام ڈھونڈو۔ کام دو۔
         </div>
       </div>

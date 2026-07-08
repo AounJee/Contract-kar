@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, ArrowLeft, Mail, Lock, CheckCircle, Headphones, UserCheck } from 'lucide-react';
 import ToggleSlider from '../components/ToggleSlider';
 import { useAuth } from '../context/AuthContext';
+import TruckArtPattern from '../components/TruckArtPattern';
 
 const Auth = () => {
   const [mode, setMode] = useState('login');
@@ -53,8 +54,10 @@ const Auth = () => {
     <main className="min-h-screen flex flex-col md:flex-row bg-background">
       {/* Left Side: Editorial & Branding */}
       <section className="hidden md:flex md:w-1/2 lg:w-3/5 bg-primary relative items-center justify-center p-12 overflow-hidden text-left">
-        {/* Decorative Pattern Overlay */}
-        <div className="absolute inset-0 opacity-10 pointer-events-none bg-[url('https://lh3.googleusercontent.com/aida-public/AB6AXuB1g68oXynabop2edLlKEsG6dF57ET0AVHdvUh_Cqz5AovmXiW1YHuba_FiLPCbNBOYMgWtpEETMnLPq9WdkEQ0346SfN2zj8Zecmvh7rRfygCcl79XN9N6xUEC9h7J6QFGvApEr7aCWUnDIy4Wk2L_N0jPhwloiS6lg08s8KOC7OMrMxkexLOIwg9hwmWuAA_2Q077MkDQ8tTgHfFEkxZelAkYQp6a6OHLEvUkTRykfGEBItiXEAdCJxd46j3uISRGzblJgU6_H1k')] bg-repeat"></div>
+        {/* Decorative truck-art motif overlay */}
+        <div className="absolute inset-0 opacity-[0.12] pointer-events-none text-secondary-fixed">
+          <TruckArtPattern id="auth-motif" />
+        </div>
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary-container rounded-full blur-[120px] -mr-48 -mt-48"></div>
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary-container opacity-20 rounded-full blur-[120px] -ml-48 -mb-48"></div>
         <div className="relative z-10 max-w-xl">

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Calendar, Clock, CheckCircle, Star, Share2, MapPin } from 'lucide-react';
+import { JobDetailSkeleton } from '../components/Skeletons';
 
 const JobListing = () => {
   const { id } = useParams();
@@ -24,7 +25,7 @@ const JobListing = () => {
     fetchJob();
   }, [id]);
 
-  if (loading) return <div className="pt-32 text-center text-xl font-medium animate-pulse">Loading job detail...</div>;
+  if (loading) return <JobDetailSkeleton />;
   if (error) return <div className="pt-32 text-center text-xl text-error">{error}</div>;
   if (!jobData) return <div className="pt-32 text-center text-xl">Job not found.</div>;
 
@@ -103,12 +104,12 @@ const JobListing = () => {
                     <span className="text-on-surface-variant font-body">{req}</span>
                   </li>
                 ))}
-            <div className="pt-8 border-t border-outline-variant/20">
-              <p className="font-urdu text-3xl text-primary text-center leading-loose">
-                Kaam Dhundo. Kaam Do.
-              </p>
-            </div>
               </ul>
+              <div className="pt-8 border-t border-outline-variant/20">
+                <p className="font-urdu text-3xl text-primary text-center leading-loose">
+                  Kaam Dhundo. Kaam Do.
+                </p>
+              </div>
             </section>
           </div>
         </div>

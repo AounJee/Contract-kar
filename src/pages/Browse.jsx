@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Construction, Droplets, Zap, Paintbrush, Hammer, Eraser, MapPin, Search, Star, Verified, Heart, SlidersHorizontal, ChevronDown, Snowflake, Briefcase, Clock, Calendar } from 'lucide-react';
 import ToggleSlider from '../components/ToggleSlider';
+import Reveal from '../components/Reveal';
+import { CardGridSkeleton } from '../components/Skeletons';
 
 const Browse = () => {
   const locationUrl = useLocation();
@@ -179,9 +181,7 @@ const Browse = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {loading ? (
-            <div className="col-span-full py-12 text-center text-on-surface-variant font-medium animate-pulse">
-              Loading {viewMode}...
-            </div>
+            <CardGridSkeleton count={6} variant={viewMode} />
           ) : error ? (
              <div className="col-span-full py-12 text-center text-error font-medium">
                Failed to bring real data: {error}
@@ -191,8 +191,9 @@ const Browse = () => {
               No results found matching your criteria.
             </div>
           ) : viewMode === 'services' ? (
-            items.map((service) => (
-              <div key={service._id} className="bg-surface-container-lowest rounded-2xl overflow-hidden group hover:shadow-xl hover:shadow-stone-900/5 transition-all duration-500 border border-outline-variant/10 hover:border-primary/15 flex flex-col">
+            items.map((service, idx) => (
+              <Reveal key={service._id} delay={Math.min(idx, 8) * 60} className="h-full">
+              <div className="bg-surface-container-lowest rounded-2xl overflow-hidden group hover:shadow-xl hover:shadow-stone-900/5 hover:-translate-y-1 transition-all duration-500 border border-outline-variant/10 hover:border-primary/15 flex flex-col h-full">
                 <div className="relative h-60 overflow-hidden bg-surface-container-high flex items-center justify-center shrink-0">
                   {service.user?.profilePhoto || service.profilePhoto ? (
                     <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src={service.user?.profilePhoto || service.profilePhoto} alt={service.fullName} />
@@ -243,10 +244,12 @@ const Browse = () => {
                   </Link>
                 </div>
               </div>
+              </Reveal>
             ))
           ) : (
-             items.map((job) => (
-              <div key={job._id} className="bg-surface-container-lowest rounded-2xl overflow-hidden group hover:shadow-xl hover:shadow-stone-900/5 transition-all duration-500 border border-outline-variant/10 hover:border-primary/15 flex flex-col p-6 text-left">
+             items.map((job, idx) => (
+              <Reveal key={job._id} delay={Math.min(idx, 8) * 60} className="h-full">
+              <div className="bg-surface-container-lowest rounded-2xl overflow-hidden group hover:shadow-xl hover:shadow-stone-900/5 hover:-translate-y-1 transition-all duration-500 border border-outline-variant/10 hover:border-primary/15 flex flex-col p-6 text-left h-full">
                  <div className="flex justify-between items-start mb-4">
                     <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold uppercase tracking-widest">{job.category}</span>
                     <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest border ${job.urgency === 'urgent' ? 'border-error text-error bg-error/5' : 'border-outline-variant/30 text-on-surface-variant'}`}>{job.urgency}</span>
@@ -276,6 +279,7 @@ const Browse = () => {
                     </Link>
                  </div>
               </div>
+              </Reveal>
             ))
           )}
         </div>
