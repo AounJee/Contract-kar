@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Construction, Scissors, Utensils, Truck, Home as HomeIcon, Settings, Verified, CreditCard, Star, Briefcase, MapPin, ArrowRight, Search, Shield, ChevronRight, Sparkles, Users, Zap } from 'lucide-react';
+import { Construction, Scissors, Utensils, Truck, Home as HomeIcon, Settings, Verified, CreditCard, Star, Briefcase, MapPin, ArrowRight, Search, Shield, ChevronRight, Sparkles, Zap } from 'lucide-react';
 import ToggleSlider from '../components/ToggleSlider';
 
 const Home = () => {
@@ -102,28 +102,6 @@ const Home = () => {
               </div>
             </div>
           )}
-        </div>
-      </section>
-
-      {/* Stats Bar */}
-      <section className="max-w-7xl mx-auto px-6 mb-16">
-        <div className="bg-surface-container-lowest rounded-2xl shadow-lg shadow-stone-900/5 border border-outline-variant/10 p-6 grid grid-cols-2 md:grid-cols-4 gap-6">
-          {[
-            { num: '10,000+', label: 'Verified Workers', icon: Users },
-            { num: '25,000+', label: 'Jobs Completed', icon: Briefcase },
-            { num: '50+', label: 'Cities Covered', icon: MapPin },
-            { num: '4.8★', label: 'Average Rating', icon: Star },
-          ].map((stat, i) => (
-            <div key={i} className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                <stat.icon className="text-primary w-5 h-5" />
-              </div>
-              <div className="text-left">
-                <p className="font-headline text-2xl font-bold text-on-surface leading-none">{stat.num}</p>
-                <p className="text-xs text-on-surface-variant font-bold uppercase tracking-wider mt-1">{stat.label}</p>
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 

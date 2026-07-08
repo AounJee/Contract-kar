@@ -120,6 +120,33 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Floating trade-tools ambient background */
+.animate-float-tool {
+  animation-name: floatTool;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes floatTool {
+  0% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-26px) rotate(calc(var(--rot, 0deg) + 10deg));
+  }
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-tool {
+    animation: none;
+  }
+}
+
 /* Hide scrollbar for horizontal scroll */
 .scrollbar-hide {
   -ms-overflow-style: none;

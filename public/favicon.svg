@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <rect width="64" height="64" rx="14" fill="#005233"/>
-  <text x="32" y="44" text-anchor="middle" font-family="serif" font-weight="900" font-size="34" fill="#a5f3c5" letter-spacing="-2">CK</text>
+  <circle cx="26" cy="32" r="12" fill="none" stroke="#a5f3c5" stroke-width="6"/>
+  <circle cx="38" cy="32" r="12" fill="none" stroke="#fdaa40" stroke-width="6"/>
+  <path d="M27.6 19.9 A12 12 0 0 1 35.4 24.3" fill="none" stroke="#a5f3c5" stroke-width="6"/>
 </svg>
