@@ -72,20 +72,6 @@ const Auth = () => {
               Connecting skilled professionals with the projects that matter. Join the community built on heritage and trust.
             </p>
           </div>
-          <div className="mt-16 pt-16 border-t border-on-primary/10 grid grid-cols-3 gap-8 text-center">
-            <div>
-              <p className="text-3xl font-headline font-bold text-on-primary">50k+</p>
-              <p className="text-xs font-label uppercase tracking-widest text-on-primary/60">Verified Workers</p>
-            </div>
-            <div>
-              <p className="text-3xl font-headline font-bold text-on-primary">120+</p>
-              <p className="text-xs font-label uppercase tracking-widest text-on-primary/60">Skill Categories</p>
-            </div>
-            <div>
-              <p className="text-3xl font-headline font-bold text-on-primary">24/7</p>
-              <p className="text-xs font-label uppercase tracking-widest text-on-primary/60">Local Support</p>
-            </div>
-          </div>
         </div>
         {/* Background Image Integration */}
         <div className="absolute bottom-0 right-0 w-full h-1/2 opacity-20">
